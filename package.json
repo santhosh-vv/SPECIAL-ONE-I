@@ -1,0 +1,12 @@
+{
+  "name": "valatain-anniversary",
+  "version": "1.0.0",
+  "description": "A special 2-year anniversary celebration page",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

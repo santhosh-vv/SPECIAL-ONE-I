@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 Year Anniversary | Will You Be My Valentine?</title>
+    <meta name="description"
+        content="A special 2-year anniversary celebration page with a playful Valentine's request.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@900&family=Fredoka:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="glass-card" id="main-card">
+            <div class="heart-icon">❤️</div>
+            <h1 class="title">Will you be my Valentine?</h1>
+            <p class="subtitle">Happy 2nd Anniversary, my love! Choose wisely... ✨</p>
+
+            <div class="button-group">
+                <button id="yes-btn" class="btn btn-yes">Yes! 💖</button>
+                <button id="no-btn" class="btn btn-no">No 😢</button>
+            </div>
+
+            <p class="hint">Hint: The "No" button is a bit shy... 😉</p>
+        </div>
+
+        <div class="success-screen hidden" id="success-screen">
+            <div class="glass-card">
+                <h1 class="title">Yay! I knew it! 😍</h1>
+                <p class="subtitle">I love you so much! Here's to many more years together. ❤️</p>
+                <div class="anniversary-badge">2 Years & Counting</div>
+                <div class="button-group" style="margin-top: 30px;">
+                    <button class="btn btn-open" id="start-questions">Open 💌</button>
+                    <button class="btn btn-secondary" id="later-btn">gifts ✨</button>
+                </div>
+                <div class="confetti-container" id="confetti"></div>
+            </div>
+        </div>
+
+        <div class="questions-screen hidden" id="questions-screen">
+            <div class="score-display">Score: <span id="current-score">0</span>/<span id="total-questions">0</span>
+            </div>
+            <div class="glass-card">
+                <div class="question-container" id="question-box">
+                    <h2 class="question-title" id="question-text">Question 1</h2>
+                    <img id="question-image" class="question-image hidden" src="" alt="Question Image">
+                    <div class="options-grid" id="options-container">
+                        <!-- Options will be injected by JS -->
+                    </div>
+                    <div id="written-answer-container" class="hidden">
+                        <div class="written-answer-wrapper">
+                            <input type="text" id="written-answer-input" placeholder="Type your answer here..."
+                                class="written-input">
+                            <button id="submit-written-answer" class="btn btn-yes"
+                                style="margin-top: 20px; width: 100%;">Submit ❤️</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress"></div>
+                </div>
+                <div id="heart-popup" class="heart-popup hidden">🧡</div>
+                <div id="wrong-popup" class="wrong-popup hidden">😠 Kill you after the test</div>
+            </div>
+        </div>
+
+        <div class="gifts-screen hidden" id="gifts-screen">
+            <div class="glass-card">
+                <div class="decorative-icon-top">💝</div>
+                <h1 class="title">Yay, you said yes!</h1>
+                <p class="subtitle">I made all these for you here... ✨</p>
+
+                <div class="gifts-grid">
+                    <div class="gift-card" id="gift-1">
+                        <div class="gift-box">🎁</div>
+                        <span>Gift 1</span>
+                    </div>
+                    <div class="gift-card" id="gift-2">
+                        <div class="gift-box">🎁</div>
+                        <span>Gift 2</span>
+                    </div>
+                    <div class="gift-card" id="gift-3">
+                        <div class="gift-box">🎁</div>
+                        <span>Request</span>
+                    </div>
+                </div>
+
+                <div class="decorative-icon-bottom">📬</div>
+                <button class="btn btn-secondary" id="back-from-gifts" style="margin-top: 30px;">Back ❤️</button>
+            </div>
+        </div>
+
+        <div class="letter-modal hidden" id="letter-modal">
+            <div class="letter-card">
+                <button class="close-letter" id="close-letter">&times;</button>
+                <h1 class="letter-title">A Letter For You 🥺</h1>
+                <div class="letter-content">
+                    <p>My MINIKII</p>
+                    <p>Thank you for being my person. I want to hold your hand through every season of life. You are my
+                        home. You are my evrything, and I love you so so much. Be the same as you are and no sorry for
+                        irritating you. No one can replace you from my heart, ur alwys be my no.1.</p>
+                    <p>Forever yours. ❤️</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rose-nexus-modal hidden" id="bouquet-modal">
+            <div class="nexus-background">
+                <canvas id="fireflies-canvas"></canvas>
+            </div>
+            <div class="rose-container" id="rose-parallax">
+                <button class="close-nexus" id="close-bouquet">&times;</button>
+
+                <div class="rose-glow"></div>
+                <div class="main-flower">🌹</div>
+
+                <div class="orbiting-messages">
+                    <div class="orbit-msg m1">I will always love you no matter what</div>
+                    <div class="orbit-msg m2">You will forever be my only option.</div>
+                    <div class="orbit-msg m3">You are the best part of my life</div>
+                    <div class="orbit-msg m4">I can't imagine life without you.</div>
+                </div>
+
+                <div class="nexus-footer">
+                    <p class="magic-text">Touch the heart to bloom...</p>
+                    <div class="nexus-heart" id="bouquet-heart">💖</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="request-modal hidden" id="request-modal">
+            <div class="request-card">
+                <div class="floating-hearts-request"></div>
+                <button class="close-nexus" id="close-request">&times;</button>
+                <div class="request-content">
+                    <h2 class="request-main-title">A Special Request...</h2>
+                    <p class="request-line">"Will you continue to be the brightest part of my journey?"</p>
+                    <p class="request-line">"I love you so much Thangoo❤️
+
+                        "</p>
+                    <p class="request-line">"
+                        Will you Marry Me ??
+                        "</p>
+                    <div class="request-btns">
+                        <button class="btn btn-yes" id="accept-request">Always & Forever 💖</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="proposal-final-screen hidden" id="proposal-final">
+            <div class="final-container">
+                <div class="final-header">
+                    <div class="header-icons">✨ ❤️ ✨</div>
+                    <h1 class="yay-title">Yay! 🥳</h1>
+                    <h2 class="choice-subtitle">Good Choice!</h2>
+                </div>
+
+                <div class="illustration-card">
+                    <div class="card-inner">
+                        <h3 class="card-bubbly-text">GOOD CHOICE!</h3>
+                        <div class="couple-graphics">
+                            <div class="heart-bride">❤️<span>👰‍♀️</span></div>
+                            <div class="heart-groom">❤️<span>🤵‍♂️</span></div>
+                        </div>
+                        <div class="banner-wrapper">
+                            <div class="ribbon">Marrying me was...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="final-message-box">
+                    <h3 class="message-title">I knew you'd say yes! 💕</h3>
+                    <p class="message-content">You've made me the happiest person in the world. Can't wait to celebrate
+                        this
+                        special day with you! 🌹</p>
+                    <div class="message-hearts">❤️❤️❤️</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Hearts Background -->
+    <div class="bg-hearts" id="bg-hearts"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
